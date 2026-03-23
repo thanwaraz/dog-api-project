@@ -8,7 +8,7 @@ export class DogService {
   private apiUrl = 'https://api.thedogapi.com/v1';
   private apiKey = 'live_UdFOqt71vEAm3wNVan1A5A00rYSmfEj67btX3ilFGoSdSm2CpPzL04df0ZfuJLSh';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getBreeds() {
     return this.http.get(`${this.apiUrl}/breeds`, {
@@ -26,8 +26,16 @@ export class DogService {
     });
   }
 
-  getImagesByBreedId(breedId: string) {
-    return this.http.get(`${this.apiUrl}/images/search?limit=10&breed_ids=${breedId}`, {
+  getBreedById(id: string) {
+    return this.http.get(`https://api.thedogapi.com/v1/breeds/${id}`, {
+      headers: new HttpHeaders({
+        'x-api-key': this.apiKey
+      })
+    });
+  }
+
+  getImageByBreedId(id: string) {
+    return this.http.get(`https://api.thedogapi.com/v1/images/search?limit=1&breed_ids=${id}`, {
       headers: new HttpHeaders({
         'x-api-key': this.apiKey
       })

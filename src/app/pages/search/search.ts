@@ -46,7 +46,7 @@ export class SearchComponent implements OnInit {
     const selectedBreed = this.breeds.find((breed) => breed.id == breedId);
     this.selectedBreedName = selectedBreed ? selectedBreed.name : '';
 
-    this.dogService.getImagesByBreedId(breedId).subscribe({
+    this.dogService.getImageByBreedId(breedId).subscribe({
       next: (data: any) => {
         console.log('Search results:', data);
         this.results = data;
