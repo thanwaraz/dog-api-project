@@ -3,7 +3,9 @@
 <p>Total breeds: {{ breeds.length }}</p>
 
 @for (breed of breeds; track breed.id) {
+<div>
   <div>
-    <p>{{ breed.name }}</p>
+    <a [routerLink]="['/breeds', breed.id]">{{ breed.name }}</a>
   </div>
+</div>
 }

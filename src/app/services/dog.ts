@@ -25,4 +25,12 @@ export class DogService {
       })
     });
   }
+
+  getImagesByBreedId(breedId: string) {
+    return this.http.get(`${this.apiUrl}/images/search?limit=10&breed_ids=${breedId}`, {
+      headers: new HttpHeaders({
+        'x-api-key': this.apiKey
+      })
+    });
+  }
 }
