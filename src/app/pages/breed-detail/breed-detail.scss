@@ -1,0 +1,31 @@
+.detail-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  max-width: 900px;   /* 🔥 จำกัดความกว้าง */
+  margin: 40px auto;  /* 🔥 จัดให้อยู่กลางจอ */
+
+  gap: 50px;
+}
+
+/* ซ้าย = รูป */
+.image-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* ขวา = ข้อมูล */
+.info-section {
+  flex: 1;
+}
+
+/* รูป */
+.image-section img {
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 16px;
+}

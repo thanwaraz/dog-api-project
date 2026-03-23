@@ -8,6 +8,7 @@ import { DogService } from '../../services/dog';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './breed-detail.html',
+  styleUrl: './breed-detail.scss',
 })
 export class BreedDetailComponent implements OnInit {
   breed = signal<any | null>(null);

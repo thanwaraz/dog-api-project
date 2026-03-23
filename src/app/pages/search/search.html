@@ -1,16 +1,16 @@
-<h1>Search Dog Images</h1>
-<label for="breed">Choose breed: </label>
+<h1>🔎︎Search Dog Images</h1>
+<label for="breed"><b>Choose breed: </b></label>
 
 <select id="breed" [formField]="searchForm.breedId">
-  <option value="">------ Select breed ------</option>
+  <option value="">-------------- Select breed --------------</option>
 
   @for (breed of breeds(); track breed.id) {
     <option [value]="breed.id">{{ breed.name }}</option>
   }
 </select>
 
-<button type="button" (click)="onSearch()">Search</button>
-<button type="button" (click)="onClear()">Clear</button>
+<button type="button" (click)="onSearch()">🔎</button>
+<button type="button" (click)="onClear()">❌</button>
 
 <hr>
 
@@ -24,9 +24,10 @@
   <p>No images yet</p>
 }
 
-@for (item of results(); track item.id) {
-  <div style="margin-bottom: 16px;">
-    <p>{{ selectedBreedName() }}</p>
-    <img [src]="item.url" alt="dog image" width="250">
-  </div>
-}
+<div class="search-grid">
+  @for (item of results(); track item.id) {
+    <div style="margin-bottom: 16px;" class="card">
+      <img [src]="item.url" alt="dog image" width="250">
+    </div>
+  }
+</div>

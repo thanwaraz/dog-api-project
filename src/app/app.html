@@ -24,4 +24,21 @@
   </defs>
 </svg>
 
-<router-outlet />
+<nav class="navbar">
+  <h2><i>Dog Explorer</i></h2>
+
+  <div class="menu">
+    <a routerLink="/">Home</a>
+    <a routerLink="/breeds">Breeds</a>
+    <a routerLink="/images">Images</a>
+    <a routerLink="/search">Search</a>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>© 2026 Dog Explorer | Built with Angular 🐶🐕🐕‍🦺🦮🐩</p>
+</footer>

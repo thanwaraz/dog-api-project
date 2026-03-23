@@ -1,8 +1,7 @@
 <div class="images-container">
-  <a routerLink="/" class="back-btn">← กลับหน้าหลัก</a>
   <h1>📷 Dog Images</h1>
 
-  <button class="refresh-btn" (click)="loadImages()">🔄 ดูรูปใหม่</button>
+  <button class="refresh-btn" (click)="loadImages()">🔄 Refresh</button>
 
   <div class="image-grid">
     @for (image of images(); track image.id) {

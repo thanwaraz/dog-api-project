@@ -1,0 +1,13 @@
+.breed-list a {
+    text-decoration: none;
+    color: #000;
+}
+
+.breed-list a:hover{
+    font-size: larger;
+    font-weight: 500;
+    color: azure;
+    background-color: #000;
+    border-radius: 5px;
+    padding: 2px 5px;
+}
