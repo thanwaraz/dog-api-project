@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
 import { DogService } from '../../services/dog';
@@ -11,9 +11,9 @@ import { DogService } from '../../services/dog';
   styleUrl: './search.scss'
 })
 export class SearchComponent implements OnInit {
-  breeds: any[] = [];
-  results: any[] = [];
-  selectedBreedName = '';
+  breeds = signal<any[]>([]);
+  results = signal<any[]>([]);
+  selectedBreedName = signal('');
 
   searchModel = signal({
     breedId: ''
@@ -21,12 +21,14 @@ export class SearchComponent implements OnInit {
 
   searchForm = form(this.searchModel);
 
+  resultCount = computed(() => this.results().length);
+
   constructor(private dogService: DogService) {}
 
   ngOnInit() {
     this.dogService.getBreeds().subscribe({
       next: (data: any) => {
-        this.breeds = data;
+        this.breeds.set(data);
       },
       error: (err) => {
         console.error('Breed load error:', err);
@@ -38,22 +40,30 @@ export class SearchComponent implements OnInit {
     const breedId = this.searchModel().breedId;
 
     if (!breedId) {
-      this.results = [];
-      this.selectedBreedName = '';
+      this.results.set([]);
+      this.selectedBreedName.set('');
       return;
     }
 
-    const selectedBreed = this.breeds.find((breed) => breed.id == breedId);
-    this.selectedBreedName = selectedBreed ? selectedBreed.name : '';
+    const selectedBreed = this.breeds().find((breed) => breed.id == breedId);
+    this.selectedBreedName.set(selectedBreed ? selectedBreed.name : '');
 
     this.dogService.getImageByBreedId(breedId).subscribe({
       next: (data: any) => {
         console.log('Search results:', data);
-        this.results = data;
+        this.results.set(data);
       },
       error: (err) => {
         console.error('Search error:', err);
       }
     });
+  }
+
+  onClear() {
+    this.searchModel.set({
+      breedId: ''
+    });
+    this.results.set([]);
+    this.selectedBreedName.set('');
   }
 }

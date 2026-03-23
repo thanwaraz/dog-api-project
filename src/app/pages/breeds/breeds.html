@@ -1,11 +1,11 @@
 <h1>Dog Breeds</h1>
 
-<p>Total breeds: {{ breeds.length }}</p>
+<p>Total breeds: {{ breeds().length }}</p>
 
-@for (breed of breeds; track breed.id) {
-<div>
+@for (breed of breeds(); track breed.id) {
   <div>
-    <a [routerLink]="['/breeds', breed.id]">{{ breed.name }}</a>
+    <a [routerLink]="['/breeds', breed.id]">
+      {{ breed.name }}
+    </a>
   </div>
-</div>
 }

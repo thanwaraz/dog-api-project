@@ -1,17 +1,18 @@
 <h1>Breed Detail</h1>
 
-@if (!breed) {
+<a routerLink="/breeds">Back to Breeds</a>
+
+@if (!breed()) {
   <p>Loading...</p>
 }
 
-@if (breed) {
-  <h2>{{ breed.name }}</h2>
+@if (breed()) {
+  <h2>{{ breed()?.name }}</h2>
+  <p><b>Temperament:</b> {{ breed()?.temperament }}</p>
+  <p><b>Life Span:</b> {{ breed()?.life_span }}</p>
+  <p><b>Origin:</b> {{ breed()?.origin }}</p>
 
-  <p><b>Temperament:</b> {{ breed.temperament }}</p>
-  <p><b>Life Span:</b> {{ breed.life_span }}</p>
-  <p><b>Origin:</b> {{ breed.origin }}</p>
-
-  @if (imageUrl) {
-    <img [src]="imageUrl" width="300">
+  @if (imageUrl()) {
+    <img [src]="imageUrl()" width="300">
   }
 }

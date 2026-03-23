@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DogService } from '../../services/dog';
 import { RouterLink } from '@angular/router';
+import { DogService } from '../../services/dog';
 
 @Component({
   selector: 'app-breeds',
   standalone: true,
-  imports: [CommonModule,RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: './breeds.html',
   styleUrl: './breeds.scss'
 })
 export class BreedsComponent implements OnInit {
-  breeds: any[] = [];
+  breeds = signal<any[]>([]);
 
   constructor(private dogService: DogService) {}
 
@@ -21,7 +21,7 @@ export class BreedsComponent implements OnInit {
     this.dogService.getBreeds().subscribe({
       next: (data: any) => {
         console.log('API data:', data);
-        this.breeds = data;
+        this.breeds.set(data);
       },
       error: (err) => {
         console.error('API error:', err);

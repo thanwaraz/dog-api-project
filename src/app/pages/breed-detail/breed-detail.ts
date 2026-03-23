@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DogService } from '../../services/dog';
 
 @Component({
   selector: 'app-breed-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './breed-detail.html',
 })
 export class BreedDetailComponent implements OnInit {
-  breed: any = null;
-  imageUrl: string = '';
+  breed = signal<any | null>(null);
+  imageUrl = signal('');
 
   constructor(
     private route: ActivatedRoute,
@@ -20,13 +20,13 @@ export class BreedDetailComponent implements OnInit {
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
-
     if (!id) return;
 
     this.dogService.getBreeds().subscribe({
       next: (data: any) => {
-        this.breed = data.find((breed: any) => breed.id == id);
-        console.log('Breed detail:', this.breed);
+        const found = data.find((breed: any) => breed.id == id);
+        console.log('Breed detail:', found);
+        this.breed.set(found ?? null);
       },
       error: (err) => {
         console.error('Breed detail error:', err);
@@ -36,7 +36,7 @@ export class BreedDetailComponent implements OnInit {
     this.dogService.getImageByBreedId(id).subscribe({
       next: (data: any) => {
         if (data.length > 0) {
-          this.imageUrl = data[0].url;
+          this.imageUrl.set(data[0].url);
         }
       },
       error: (err) => {
