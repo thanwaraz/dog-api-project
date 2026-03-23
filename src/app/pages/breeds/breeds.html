@@ -1,1 +1,9 @@
-<p>breeds works!</p>
+<h1>Dog Breeds</h1>
+
+<p>Total breeds: {{ breeds.length }}</p>
+
+@for (breed of breeds; track breed.id) {
+  <div>
+    <p>{{ breed.name }}</p>
+  </div>
+}

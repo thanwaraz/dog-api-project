@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './search.html',
   styleUrl: './search.scss',
 })
-export class Search {
+export class SearchComponent {
 
 }

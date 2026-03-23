@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './images.html',
   styleUrl: './images.scss',
 })
-export class Images {
+export class ImagesComponent {
 
 }
