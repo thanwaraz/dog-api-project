@@ -1,1 +1,14 @@
-<p>images works!</p>
+<div class="images-container">
+  <a routerLink="/" class="back-btn">← กลับหน้าหลัก</a>
+  <h1>📷 Dog Images</h1>
+
+  <button class="refresh-btn" (click)="loadImages()">🔄 ดูรูปใหม่</button>
+
+  <div class="image-grid">
+    @for (image of images(); track image.id) {
+      <div class="image-card">
+        <img [src]="image.url" [alt]="image.id" />
+      </div>
+    }
+  </div>
+</div>
