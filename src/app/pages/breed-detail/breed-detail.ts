@@ -24,25 +24,13 @@ export class BreedDetailComponent implements OnInit {
     if (!id) return;
 
     this.dogService.getBreeds().subscribe({
-      next: (data: any) => {
-        const found = data.find((breed: any) => breed.id == id);
-        console.log('Breed detail:', found);
-        this.breed.set(found ?? null);
-      },
-      error: (err) => {
-        console.error('Breed detail error:', err);
-      }
-    });
+  next: (data: any) => {
+    const found = data.find((b: any) => b.id == id);
+    this.breed.set(found ?? null);
 
-    this.dogService.getImageByBreedId(id).subscribe({
-      next: (data: any) => {
-        if (data.length > 0) {
-          this.imageUrl.set(data[0].url);
-        }
-      },
-      error: (err) => {
-        console.error('Image error:', err);
-      }
-    });
+    // ใช้รูปจาก breed เลย
+    this.imageUrl.set(found?.image?.url || '');
+  }
+});
   }
 }

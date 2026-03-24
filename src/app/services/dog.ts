@@ -35,10 +35,13 @@ export class DogService {
   }
 
   getImageByBreedId(id: string) {
-    return this.http.get(`https://api.thedogapi.com/v1/images/search?limit=9&breed_ids=${id}`, {
+  return this.http.get(
+    `https://api.thedogapi.com/v1/images/search?limit=9&breed_ids=${id}&has_breeds=true`,
+    {
       headers: new HttpHeaders({
         'x-api-key': this.apiKey
       })
-    });
-  }
+    }
+  );
+}
 }

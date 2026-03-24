@@ -1,7 +1,8 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
 import { DogService } from '../../services/dog';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-search',
@@ -12,8 +13,17 @@ import { DogService } from '../../services/dog';
 })
 export class SearchComponent implements OnInit {
   breeds = signal<any[]>([]);
-  results = signal<any[]>([]);
-  selectedBreedName = signal('');
+  searchText = signal('');
+  showDropdown = signal(false);
+
+  // filter ตามที่พิมพ์
+  filteredBreeds = computed(() => {
+    const text = this.searchText().toLowerCase();
+
+    return this.breeds().filter(b =>
+      b.name.toLowerCase().includes(text)
+    );
+  });
 
   searchModel = signal({
     breedId: ''
@@ -21,9 +31,10 @@ export class SearchComponent implements OnInit {
 
   searchForm = form(this.searchModel);
 
-  resultCount = computed(() => this.results().length);
-
-  constructor(private dogService: DogService) {}
+  constructor(
+    private dogService: DogService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.dogService.getBreeds().subscribe({
@@ -36,34 +47,34 @@ export class SearchComponent implements OnInit {
     });
   }
 
+  // search → ไป detail
   onSearch() {
     const breedId = this.searchModel().breedId;
 
-    if (!breedId) {
-      this.results.set([]);
-      this.selectedBreedName.set('');
-      return;
-    }
+    if (!breedId) return;
 
-    const selectedBreed = this.breeds().find((breed) => breed.id == breedId);
-    this.selectedBreedName.set(selectedBreed ? selectedBreed.name : '');
-
-    this.dogService.getImageByBreedId(breedId).subscribe({
-      next: (data: any) => {
-        console.log('Search results:', data);
-        this.results.set(data);
-      },
-      error: (err) => {
-        console.error('Search error:', err);
-      }
-    });
+    this.showDropdown.set(false); // ✅ ปิด dropdown
+    this.router.navigate(['/breeds', breedId]);
   }
 
+  // ตอนพิมพ์
+  onInput(event: any) {
+    const value = event.target.value;
+    this.searchText.set(value);
+    this.showDropdown.set(true);
+  }
+
+  // เลือกจาก dropdown
+  selectBreed(breed: any) {
+    this.searchModel.set({ breedId: breed.id });
+    this.searchText.set(breed.name);
+    this.showDropdown.set(false);
+  }
+
+  // clear
   onClear() {
-    this.searchModel.set({
-      breedId: ''
-    });
-    this.results.set([]);
-    this.selectedBreedName.set('');
+    this.searchModel.set({ breedId: '' });
+    this.searchText.set('');
+    this.showDropdown.set(false);
   }
 }

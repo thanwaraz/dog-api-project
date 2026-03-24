@@ -1,33 +1,32 @@
-<h1>🔎︎Search Dog Images</h1>
-<label for="breed"><b>Choose breed: </b></label>
+<div class="search-container">
+  <h1>🔎 Search Dog Breed</h1>
+  <p class="hint">Select a breed and view its details 🐩</p>
+  
+  <!-- 🔥 input -->
+  <div class="autocomplete">
+    <input
+      type="text"
+      placeholder="Type breed name..."
+      [value]="searchText()"
+      (input)="onInput($event)"
+      (focus)="showDropdown.set(true)"
+    >
 
-<select id="breed" [formField]="searchForm.breedId">
-  <option value="">-------------- Select breed --------------</option>
+    <!-- 🔥 dropdown -->
+    @if (showDropdown() && filteredBreeds().length > 0) {
+      <div class="dropdown">
+        @for (breed of filteredBreeds(); track breed.id) {
+          <div class="dropdown-item" (click)="selectBreed(breed)">
+            {{ breed.name }}
+          </div>
+        }
+      </div>
+    }
+  </div>
 
-  @for (breed of breeds(); track breed.id) {
-    <option [value]="breed.id">{{ breed.name }}</option>
-  }
-</select>
-
-<button type="button" (click)="onSearch()">🔎</button>
-<button type="button" (click)="onClear()">❌</button>
-
-<hr>
-
-<h2>Results</h2>
-
-@if (resultCount() > 0) {
-  <p>Showing {{ resultCount() }} image(s) for: {{ selectedBreedName() }}</p>
-}
-
-@if (results().length === 0) {
-  <p>No images yet</p>
-}
-
-<div class="search-grid">
-  @for (item of results(); track item.id) {
-    <div style="margin-bottom: 16px;" class="card">
-      <img [src]="item.url" alt="dog image" width="250">
-    </div>
-  }
+  
+  <br><br>
+  
+  <button type="button" (click)="onSearch()">🔎 Go to Detail</button>
+  <button type="button" (click)="onClear()">❌</button>
 </div>

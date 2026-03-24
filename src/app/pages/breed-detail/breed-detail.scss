@@ -29,3 +29,31 @@
   object-fit: cover;
   border-radius: 16px;
 }
+
+.back-btn {
+  display: inline-block;
+  margin: 5px 10px 10px 0;
+
+  padding: 8px 14px;
+  border-radius: 12px;
+
+  background: #f1f1f1;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.back-btn:hover {
+  background: #e0f9ff;
+  color: #000;
+  transform: translateY(-2px);
+  font-weight: 800;
+}
+
+/* click effect */
+.back-btn:active {
+  transform: scale(0.95);
+}
